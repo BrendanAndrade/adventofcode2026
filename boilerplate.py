@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import argparse
+import sys
+from pathlib import Path
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Advent of Code 2026 - Day 1")
+    parser.add_argument("filename", type=Path, help="path to the input file")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+
+    try:
+        text = args.filename.read_text()
+    except OSError as e:
+        print(f"error: cannot read {args.filename}: {e}", file=sys.stderr)
+        return 1
+
+    data = text.splitlines()
+
+    # TODO: solve the puzzle
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
