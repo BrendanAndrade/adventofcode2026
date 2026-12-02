@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-from functools import reduce
-from itertools import count, product
 import sys
 from pathlib import Path
 
