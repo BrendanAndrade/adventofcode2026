@@ -34,7 +34,19 @@ def main(argv=None):
                         if data[row_idx+i][col_idx] == '#' and data[row_idx+i][col_idx+i] == '#':
                             count += 1
     print(f"Part 1: {count}")
-    return 0
+
+    trees = {(r, c) for r, row in enumerate(data) for c, item in enumerate(row) if item == '#'}
+    count2 = 0
+    for r in range(len(data)):
+        for c in range(len(data[0])):
+            if (r, c) in trees:
+                for i in range(r, len(data)):
+                    for j in range(c+1, len(data[0])):
+                        if (i,j) in trees and (i+j-c,j+r-i) in trees and (r+j-c,c+r-i) in trees:
+                            count2 += 1
+    print(f"Part 2: {count2}")
+
+                        
 
 
 if __name__ == "__main__":
